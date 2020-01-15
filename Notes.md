@@ -26,3 +26,7 @@ Chrome aggressively caches so often changes won't show up even if you are hittin
  4. Check the Disable Cache button
 
 Now chrome will load each time and your changes will actually be reflected.
+
+# Twitter Cards
+
+https://cards-dev.twitter.com/validator Use this link to see a preview of what your shared link will look like on twitter
