@@ -1,0 +1,28 @@
+# Debugging the mobile site
+
+ 1. Enable usb debugging via the developer options
+ 2. Install adb on your dev machine `sudo apt install adb`
+ 3. Set your usb connection on your phone to PTP.
+    1. Click the notification about charging via usb
+    2. Find the PTP option and pick that
+ 4. Open Chrome on your phone
+ 5. Open Chrome on your machine
+ 6. Open DevTools in Chrome (F12)
+    1. Hamburger Menu
+    2. More tools
+    3. Remote Debugging
+ 7. You should see your phone in the devices
+    * If your phone has a red status accept the permissions to debug from this machine that will pop up on your phone
+ 8. Debug, you can launch pages on your phone and they will be emulated on screen and be on your phone
+    * I would recommend going to `machine-ip:8000` if you are running your site locally
+
+# Development for Chrome browsers
+
+Chrome aggressively caches so often changes won't show up even if you are hitting `localhost:8000`
+
+ 1. Open DevTools (F12)
+ 2. Pick Network tab
+ 3. Open settings Gear
+ 4. Check the Disable Cache button
+
+Now chrome will load each time and your changes will actually be reflected.
