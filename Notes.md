@@ -29,4 +29,12 @@ Now chrome will load each time and your changes will actually be reflected.
 
 # Twitter Cards
 
+Cards are the thing that shows up when you share a website on facebook/twitter. These are controlled with `<meta>` tags in the `<head>` section. What each meta tag controls is specified with the `name` attribute and the value is set with the `content` attribute. Define the following to control the look of the cards.
+
+ * `og:description` This is the sentence that appears in the card.
+ * `og:title` This is the title of the card.
+ * `og:url` This is the canonical url that the card sends people too, this can be different than the link a user posted that triggers the card.
+ * `og:image` This is the image that appears in the card.
+ * `twitter:card` This controls the size/layout of the card. I normally set it to `summary_large_image`
+
 https://cards-dev.twitter.com/validator Use this link to see a preview of what your shared link will look like on twitter
