@@ -1,3 +1,11 @@
+# Adding publication
+
+Currently my publication section is built dynamically on the fly when loading the page. This is done by reading the `references/index.txt` file. Each file listed there is fetched and parsed with `citation.js`. The results are then used to automatically generate the publication listing. The process of adding a new publication is as follows.
+
+ * Add a new `pub-name.bib` to the `references` folder
+ * Add the file name (relative to the `index.txt` file) to the `index.txt` file.
+ * Refresh the page.
+
 # Debugging the mobile site
 
  1. Enable usb debugging via the developer options
