@@ -6,6 +6,25 @@ Currently my publication section is built dynamically on the fly when loading th
  * Add the file name (relative to the `index.txt` file) to the `index.txt` file.
  * Refresh the page.
 
+# Formatting code
+
+`prettier ${file.html} --html-whitespace-sensitivity ignore --write`
+
+by default prettier will break long links to look something like this
+
+```html
+<a
+  href="my-long-link"
+  >My Link Text</a
+>
+```
+
+But this was breaking syntax highlighting for my editor, using this `--html-whitespace-sensitivity ignore` flag forced the `</a>` onto a single line which fixed it. From an issue it seems like the `\n` between the end of the html text and the tag could cause occasional render differences you be sure to check that prettier didn't mess things up before you push. (probably make a commit before you run prettier so you can role back) 
+
+### Ignoring sections with prettier
+
+Some things like my Mathjax chunks or the `<pre>` tags shouldn't be touched with prettier so add a comment `<!-- prettier-ignore --> about the outer most tag and pretter will skip formatting it. Sometimes it will move the initial tag which looks weird but you can manually move the formatted block out so match nesting. After that you shouldn't need to touch it again unless you add extra layers of nesting.
+
 # Creating a math + explanation page.
 
 The main authoring format I use for math heavy blog posts is a side by side presentation where the math is on the left and as you mouse over it the explanation is highlighted and will scroll into view.
