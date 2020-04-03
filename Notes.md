@@ -6,7 +6,26 @@ Currently my publication section is built dynamically on the fly when loading th
  * Add the file name (relative to the `index.txt` file) to the `index.txt` file.
  * Refresh the page.
 
+# Adding a blog post
+
+Blog posts should live in the `blog/` folder, each post has it own html page. The navbar and footer should be copied from the `.template` files.
+
+As the number of posts grow the narbar and footer will be replicated across pages so try not to change those too much, you will need to make the changes for each post.
+
+Then create a new entry in the `static/blog.json` folder. A new entry should have the following:
+
+ * `title: str`: The title of the post as it will appear on the index page
+ * `month: int`: The month the post was published
+ * `year: int`: The year the post was published
+ * `tags: List[str]`: Tags associated with the post, these are used to dynamically create a blog index page so try to keep spelling consistant
+ * `description: str`: A short description about what the post is about. This is shown on the index page
+ * `link: str`: The file name of the blog post. It should be just the file name without the `blog/` prefix.
+
 # Formatting code
+
+I have been using prettier and pre-commit to format my code. First install `pre-commit` with `pip install pre-commit` and then run `pre-commit install` in this git repo. One this happens when you stage a file for commit prettier will be run on it (if prettier knows how to format it (html, js, json, etc). If prettier makes changes the commit will fail, you can add the formatted files with `git add -p` and then re-run you commit command.
+
+## Manually with prettier
 
 `prettier ${file.html} --html-whitespace-sensitivity ignore --write`
 
@@ -48,12 +67,6 @@ Each section of the main page has a skeleton version of the item commented out a
  * A title
  * A date
  * A summary
-
-# Adding a blog post
-
-Blog posts should live in the `blog/` folder, each post has it own html page. The navbar and footer should be copied from the `.template` files.
-
-As the number of posts grow the narbar and footer will be replicated across pages so try not to change those too much, you will need to make the changes for each post.
 
 # Twitter Cards
 
