@@ -25,6 +25,10 @@ Then create a new entry in the `static/blog.json` folder. A new entry should hav
 
 I have been using prettier and pre-commit to format my code. First install `pre-commit` with `pip install pre-commit` and then run `pre-commit install` in this git repo. One this happens when you stage a file for commit prettier will be run on it (if prettier knows how to format it (html, js, json, etc). If prettier makes changes the commit will fail, you can add the formatted files with `git add -p` and then re-run you commit command.
 
+## Ignoring sections with prettier
+
+Some things like my Mathjax chunks or the `<pre>` tags shouldn't be touched with prettier so add a comment `<!-- prettier-ignore --> about the outer most tag and pretter will skip formatting it. Sometimes it will move the initial tag which looks weird but you can manually move the formatted block out so match nesting. After that you shouldn't need to touch it again unless you add extra layers of nesting.
+
 ## Manually with prettier
 
 `prettier ${file.html} --html-whitespace-sensitivity ignore --write`
@@ -38,11 +42,7 @@ by default prettier will break long links to look something like this
 >
 ```
 
-But this was breaking syntax highlighting for my editor, using this `--html-whitespace-sensitivity ignore` flag forced the `</a>` onto a single line which fixed it. From an issue it seems like the `\n` between the end of the html text and the tag could cause occasional render differences you be sure to check that prettier didn't mess things up before you push. (probably make a commit before you run prettier so you can role back) 
-
-### Ignoring sections with prettier
-
-Some things like my Mathjax chunks or the `<pre>` tags shouldn't be touched with prettier so add a comment `<!-- prettier-ignore --> about the outer most tag and pretter will skip formatting it. Sometimes it will move the initial tag which looks weird but you can manually move the formatted block out so match nesting. After that you shouldn't need to touch it again unless you add extra layers of nesting.
+But this was breaking syntax highlighting for my editor, using this `--html-whitespace-sensitivity ignore` flag forced the `</a>` onto a single line which fixed it. From an issue it seems like the `\n` between the end of the html text and the tag could cause occasional render differences you be sure to check that prettier didn't mess things up before you push. (probably make a commit before you run prettier so you can role back) **Note** I haven't been running it with the whitespace sensitivity since I setup pre-commit so this point is probably moot.
 
 # Creating a math + explanation page.
 
