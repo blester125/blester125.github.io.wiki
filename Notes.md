@@ -1,10 +1,26 @@
 # Adding publications
 
-Currently my publication section is built dynamically on the fly when loading the page. This is done by reading the `references/index.txt` file. Each file listed there is fetched and parsed with `citation.js`. The results are then used to automatically generate the publication listing. The process of adding a new publication is as follows.
+Currently my publication section is built dynamically on the fly when loading the page. This is done by reading the `references/references.json` file. Each publication in json list listed there is processed, including fetching the associated bibtex file and getting live citation counts from Semantic Scholar. The results are then used to automatically generate the publication listing. The process of adding a new publication is as follows.
 
  * Add a new `pub-name.bib` to the `references` folder
- * Add the file name (relative to the `index.txt` file) to the `index.txt` file.
+ * Add an entry to `references.json` with information about this reference. We duplicate a lot of information here because we have extra fields like code, slides, and poster links that we don't want to appear in the bibtex (which is why we don't parse that directly).
  * Refresh the page.
+
+# Citation Counts
+
+## Semantic Scholar Live citation counts.
+
+If you want to use live citation counts from semantic scholar for a publication, set the following in `references.json`
+
+1. `semantic_scholar_id` :: The 40 character hex string that identifies the publication, can be found at the end of the semantic scholar url.
+1. `citation_count` :: A backup count that is used if we can't talk to semantic scholar.
+1. `fallback_citation_count_date` :: The last date that `citation_count` was updated.
+
+This will handle getting live citation counts from semantic scholar and handle failure by showing the citation count and data from the other fields.
+
+## I want to control the citation counts
+
+If you want to ignore semantic scholar counts, don't set `semantic_scholar_id` and set `citation_count` directly. You can optionally set `fallback_citation_count_date`
 
 # Adding a blog post
 
